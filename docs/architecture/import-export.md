@@ -2,9 +2,17 @@
 
 - **Export** (`Preview/ExportMenu.tsx`, and the list card's Download submenu):
   PDF (the live `usePDF` blob in the editor, a fresh `renderResumePdf` from the
-  list), JSON (`utils/json-export.ts`), and ATS-plain-text
-  (`utils/text-export.ts`). Both entry points name the file through
+  list), Word (`utils/docx-export.ts`), JSON (`utils/json-export.ts`), and
+  ATS-plain-text (`utils/text-export.ts`). Both entry points name the file through
   `resumeExportFileName` (`utils/download.ts`) so they can't drift.
+- **Word export is a second renderer, not a conversion.** `docx-export.ts` writes
+  every section once, using real Word styles (Title, Heading 1/2, List Bullet) so
+  the file can be restyled and parsed; `docx-themes.ts` holds each template's
+  look as data. A change to what a template prints has to be repeated there. It
+  aims to resemble the PDF, not match it: fonts are system stand-ins, and page
+  breaks belong to Word. Only Duo and Mono have themes so far; other templates
+  export in Mono's. Load the module with `import()`, which keeps the `docx`
+  library out of the main bundle.
 - **Import happens on the list only** — the editor has no import affordance, so
   a file can never overwrite the resume you have open. `useJsonImport.ts`'s
   `readResumeFile(file)` validates a JSON Resume file and returns

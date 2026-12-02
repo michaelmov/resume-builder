@@ -17,7 +17,7 @@ imported and exported as standard JSON.
 - Multiple templates, accent colors, and page-margin presets
 - Every JSON Resume section — add, reorder, and rename
 - Auto-save, no Save button
-- Export as PDF, JSON Resume, or ATS-friendly plain text
+- Export as PDF, Word, JSON Resume, or ATS-friendly plain text
 - Import any JSON Resume file
 
 ## Local development

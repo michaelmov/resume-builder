@@ -1,12 +1,12 @@
 import { Box, Button, Menu, Portal } from '@chakra-ui/react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { JSX, useMemo } from 'react';
-import { BsFiletypeJson, BsFiletypeTxt } from 'react-icons/bs';
+import { BsFiletypeDocx, BsFiletypeJson, BsFiletypeTxt } from 'react-icons/bs';
 import { BsFiletypePdf } from 'react-icons/bs';
 import { PiExportLight } from 'react-icons/pi';
 
 import { useResume } from '../../hooks/useResume';
-import { resumeExportFileName } from '../../utils/download';
+import { downloadBlob, resumeExportFileName } from '../../utils/download';
 import { exportResumeAsJson } from '../../utils/json-export';
 import { exportResumeAsText } from '../../utils/text-export';
 
@@ -27,6 +27,18 @@ const ExportMenu = ({
       name: resumeName,
       settings,
     });
+  };
+
+  const handleDocxExport = async () => {
+    try {
+      const { renderResumeDocx } = await import('../../utils/docx-export');
+      downloadBlob(
+        await renderResumeDocx({ resume, settings }),
+        `${exportFileName}.docx`
+      );
+    } catch (error) {
+      console.error('Could not export the resume as a Word document:', error);
+    }
   };
 
   const handleTextExport = () => {
@@ -66,6 +78,12 @@ const ExportMenu = ({
                 </Box>
               </Menu.Item>
             </PDFDownloadLink>
+            <Menu.Item value="export-docx" asChild onClick={handleDocxExport}>
+              <Box display="flex" alignItems="center" gap={2}>
+                <BsFiletypeDocx size={20} />
+                DOCX
+              </Box>
+            </Menu.Item>
             <Menu.Item value="export-json" asChild onClick={handleJsonExport}>
               <Box display="flex" alignItems="center" gap={2}>
                 <BsFiletypeJson size={20} />

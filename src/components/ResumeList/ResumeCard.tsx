@@ -8,7 +8,12 @@ import {
   Text,
 } from '@chakra-ui/react';
 import { useCallback } from 'react';
-import { BsFiletypeJson, BsFiletypePdf, BsFiletypeTxt } from 'react-icons/bs';
+import {
+  BsFiletypeDocx,
+  BsFiletypeJson,
+  BsFiletypePdf,
+  BsFiletypeTxt,
+} from 'react-icons/bs';
 import {
   HiOutlineChevronRight,
   HiOutlineDotsVertical,
@@ -51,7 +56,7 @@ export const ResumeCard = ({
   );
 
   const download = useCallback(
-    async (format: 'pdf' | 'json' | 'txt') => {
+    async (format: 'pdf' | 'docx' | 'json' | 'txt') => {
       const document = await readDocument(summary.id);
       if (!document) return;
 
@@ -66,6 +71,19 @@ export const ResumeCard = ({
       }
       if (format === 'txt') {
         exportResumeAsText(document.resume, fileName);
+        return;
+      }
+
+      if (format === 'docx') {
+        try {
+          const { renderResumeDocx } = await import('../../utils/docx-export');
+          downloadBlob(await renderResumeDocx(document), `${fileName}.docx`);
+        } catch (error) {
+          console.error(
+            'Could not export the resume as a Word document:',
+            error
+          );
+        }
         return;
       }
 
@@ -190,6 +208,13 @@ export const ResumeCard = ({
                         >
                           <BsFiletypePdf />
                           PDF
+                        </Menu.Item>
+                        <Menu.Item
+                          value="download-docx"
+                          onClick={() => download('docx')}
+                        >
+                          <BsFiletypeDocx />
+                          Word
                         </Menu.Item>
                         <Menu.Item
                           value="download-json"
