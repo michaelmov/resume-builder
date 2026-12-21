@@ -1,6 +1,7 @@
 import { ChakraProvider } from '@chakra-ui/react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
+import { UpdatePrompt } from './components/UpdatePrompt';
 import { ColorModeProvider } from './context/ColorModeContext/ColorModeContext';
 import { ResumeLibraryProvider } from './context/ResumeLibraryContext/ResumeLibraryContext';
 import { EditorPage } from './pages/EditorPage';
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ResumeLibraryProvider>
+      <UpdatePrompt />
     </ChakraProvider>
   </ColorModeProvider>
 );

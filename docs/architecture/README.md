@@ -34,4 +34,5 @@ resumes can be imported/exported as standard JSON.
 | [templates.md](templates.md)           | Templates, accents, margins, the PDF preview.                                           |
 | [thumbnails.md](thumbnails.md)         | How list thumbnails are produced, cached, and invalidated.                              |
 | [import-export.md](import-export.md)   | PDF/JSON/text export, JSON Resume import, the `meta` round-trip.                        |
+| [offline.md](offline.md)               | The service worker, precache, font caching, update prompt.                              |
 | [ui-and-theming.md](ui-and-theming.md) | Chakra v3 tokens, the colour ramps, light/dark mode.                                    |
