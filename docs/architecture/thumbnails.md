@@ -30,8 +30,10 @@ repository's business.
   when the tab is shown again. Expected, not a bug.
 - `pdfjs.GlobalWorkerOptions.workerSrc` is set once in `utils/pdf-worker.ts`;
   both `Preview` and `thumbnails.ts` depend on it via `ensurePdfWorker()`.
-  RxDB's Dexie storage uses no worker of its own, so `vite.config.ts` needs no
-  worker configuration.
+  The worker script is bundled (a `?url` import), not loaded from a CDN, so the
+  service worker precaches it and thumbnails render offline (see
+  [offline.md](offline.md)). RxDB's Dexie storage uses no worker of its own, so
+  `vite.config.ts` needs no worker configuration.
 
 Why thumbnails live in their own collection rather than on the resume document
 is covered in [storage.md](storage.md).

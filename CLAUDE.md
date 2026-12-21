@@ -35,7 +35,8 @@ style faster than prose could.
 
 A client-only React 18 + TypeScript SPA (Vite). **There is no backend**: all
 data lives in an **RxDB** database in the browser (IndexedDB via Dexie), and the
-app ships as static files to GitHub Pages. Two routes — `/` (the resume list)
+app ships as static files to GitHub Pages, as an installable PWA that works
+offline. Two routes — `/` (the resume list)
 and `/editor/:id` (forms on the left, live PDF preview on the right). The data
 model follows the [JSON Resume](https://jsonresume.org/) schema.
 
@@ -79,6 +80,7 @@ code is shaped the way it is, and most of it is not recoverable from the code.
 | [docs/architecture/templates.md](docs/architecture/templates.md)           | Templates, accents, margins, `Preview`.               |
 | [docs/architecture/thumbnails.md](docs/architecture/thumbnails.md)         | List thumbnails and their caching.                    |
 | [docs/architecture/import-export.md](docs/architecture/import-export.md)   | JSON/PDF/text export and JSON Resume import.          |
+| [docs/architecture/offline.md](docs/architecture/offline.md)               | The service worker, PWA manifest, offline fonts.      |
 | [docs/architecture/ui-and-theming.md](docs/architecture/ui-and-theming.md) | The theme, colour ramps, light/dark mode.             |
 
 Path-scoped rules in `.claude/rules/` restate the hard constraints for each area

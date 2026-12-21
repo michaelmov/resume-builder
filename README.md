@@ -19,6 +19,7 @@ imported and exported as standard JSON.
 - Auto-save, no Save button
 - Export as PDF, JSON Resume, or ATS-friendly plain text
 - Import any JSON Resume file
+- Works offline, and installs as an app (PWA)
 
 ## Local development
 

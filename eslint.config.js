@@ -150,6 +150,9 @@ export default [
       react: {
         version: 'detect',
       },
+      // Vite plugin virtual modules exist only at build time, so the
+      // resolvers can't find them. TypeScript still checks their types.
+      'import/core-modules': ['virtual:pwa-register/react'],
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,
