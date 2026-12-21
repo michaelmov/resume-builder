@@ -226,6 +226,12 @@ Prefer `raw.githubusercontent.com/google/fonts/main/ofl/<family>/<Family>-<Weigh
 serves variable files. Duo predates this and uses pinned static
 `fonts.gstatic.com` hashes; leave it alone unless you're changing its type.
 
+Stick to those two hosts. The service worker caches fonts from exactly
+`raw.githubusercontent.com` and `fonts.gstatic.com` so templates render offline
+(`docs/architecture/offline.md`). A font from any other host works online, then
+silently falls back offline, unless that host is added to the font route
+matcher in `vite.config.ts`.
+
 `Font.registerHyphenationCallback((word) => [word])` is a **global** react-pdf
 setting — registering it in one template disables mid-word hyphenation
 everywhere. It lives in Aria. Don't fight it per-template.

@@ -5,7 +5,8 @@ PDF preview. There is **no backend**: all data lives in an **RxDB** database in
 the browser (IndexedDB, via the Dexie storage), and the app is deployed as
 static files to GitHub Pages (`base: '/resume-builder/'` in `vite.config.ts`).
 The only thing still in `localStorage` is the colour-mode preference, which has
-to be readable synchronously before first paint.
+to be readable synchronously before first paint. A service worker makes it an
+installable PWA that runs offline; see [offline.md](offline.md).
 
 There are two pages, routed in `App.tsx` (`main.tsx` mounts a `HashRouter`,
 since GitHub Pages can't rewrite paths):
