@@ -19,6 +19,7 @@ import { ResumeSummary } from '../../types/resume-library';
 import { ensurePdfWorker } from '../../utils/pdf-worker';
 import { putThumbnail } from '../../utils/resume-repository';
 import { renderPdfThumbnail } from '../../utils/thumbnails';
+import { TOP_CHROME_INSET } from '../../utils/top-chrome-inset';
 
 import { PreviewNavBar } from './PreviewNavBar';
 
@@ -228,7 +229,7 @@ export const Preview = ({
       // the first page clear of it. The bottom padding does the same for the
       // editor sheet, which is fixed and equally outside the flow.
       padding={isMobile ? 3 : 20}
-      paddingTop={isMobile ? '64px' : 20}
+      paddingTop={isMobile ? '64px' : `calc(80px + ${TOP_CHROME_INSET})`}
       paddingBottom={isMobile ? `calc(${bottomInset} + 16px)` : 20}
       zIndex={0}
     >

@@ -33,6 +33,7 @@ import {
 } from '../hooks/useJsonImport';
 import { useResumeLibrary } from '../hooks/useResumeLibrary';
 import { ResumeSummary } from '../types/resume-library';
+import { TOP_CHROME_INSET } from '../utils/top-chrome-inset';
 
 import { EditorLocationState } from './EditorPage';
 
@@ -176,7 +177,10 @@ export const ResumeListPage = () => {
           maxWidth="80rem"
           mx="auto"
           px={{ base: 4, md: 8 }}
-          py={8}
+          // Beside the vertical rail this column touches the window top, so it
+          // clears iPadOS's top blur band; the mobile bar above already does.
+          pt={isMobile ? 8 : `calc(32px + ${TOP_CHROME_INSET})`}
+          pb={8}
         >
           {/* Heading and actions share a row from `sm` up. Below that the two
               buttons alone are wider than the viewport, so they drop to their

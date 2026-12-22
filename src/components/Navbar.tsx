@@ -10,6 +10,7 @@ import { HiOutlineMoon, HiOutlineSun } from 'react-icons/hi';
 import { VscGithub } from 'react-icons/vsc';
 
 import { useColorMode } from '../hooks/useColorMode';
+import { TOP_CHROME_INSET } from '../utils/top-chrome-inset';
 
 import { Tooltip } from './ui/Tooltip';
 
@@ -50,7 +51,7 @@ export const Navbar = ({
   return (
     <Box
       as="nav"
-      height={isHorizontal ? '48px' : '100dvh'}
+      height={isHorizontal ? `calc(48px + ${TOP_CHROME_INSET})` : '100dvh'}
       width={isHorizontal ? '100%' : 50}
       flexShrink={0}
       background="app.rail"
@@ -58,12 +59,10 @@ export const Navbar = ({
       flexDirection={isHorizontal ? 'row' : 'column'}
       alignItems="center"
       color="app.railFg"
-      // Clear iPadOS's window controls, which sit over the top-leading corner
-      // of an installed web app. The variables are set in `index.html` and
-      // are unset (so 0px) everywhere else.
-      ps={isHorizontal ? 'calc(8px + var(--window-controls-inline, 0px))' : 0}
-      pe={isHorizontal ? 2 : 0}
-      pt={isHorizontal ? 0 : 'calc(12px + var(--window-controls-block, 0px))'}
+      // The rail runs to the top of the window, so it starts below iPadOS's
+      // window controls and blur band (see `TOP_CHROME_INSET`).
+      px={isHorizontal ? 2 : 0}
+      pt={isHorizontal ? TOP_CHROME_INSET : `calc(12px + ${TOP_CHROME_INSET})`}
       pb={isHorizontal ? 0 : 3}
       gap={1}
     >

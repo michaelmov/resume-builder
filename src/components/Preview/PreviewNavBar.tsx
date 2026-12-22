@@ -2,6 +2,7 @@ import { Box, Grid, GridItem, IconButton } from '@chakra-ui/react';
 import { JSX } from 'react';
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go';
 
+import { TOP_CHROME_INSET } from '../../utils/top-chrome-inset';
 import { EditableTitle } from '../ui/EditableTitle';
 
 import AccentMenu from './AccentMenu';
@@ -77,7 +78,10 @@ export const PreviewNavBar = ({
       alignItems="center"
       top={0}
       width="100%"
-      height={isMobile ? '52px' : '60px'}
+      // On mobile the app's horizontal rail sits above and already clears
+      // iPadOS's top blur band; on desktop this bar touches the window top.
+      height={isMobile ? '52px' : `calc(60px + ${TOP_CHROME_INSET})`}
+      pt={isMobile ? 0 : TOP_CHROME_INSET}
       bg="bg.panel"
       borderBottomWidth="1px"
       borderColor="border"
