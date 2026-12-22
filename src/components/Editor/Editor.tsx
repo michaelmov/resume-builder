@@ -28,6 +28,7 @@ import {
   SectionTitles,
   SectionTypes,
 } from '../../types/resume.model';
+import { TOP_CHROME_INSET } from '../../utils/top-chrome-inset';
 
 import { AddSectionMenu } from './AddSectionMenu';
 import { BasicsSection } from './BasicsSection';
@@ -278,14 +279,16 @@ export const Editor = ({ onSectionDraggingChange }: EditorProps) => {
                 section list the user has scrolled. `height` matches
                 `PreviewNavBar`'s 60px so the two headers line up across the
                 divider, and `px` matches the panes' so the control's edges
-                line up with the cards under it. */}
+                line up with the cards under it. Both grow by
+                `TOP_CHROME_INSET` so they clear iPadOS's top blur band. */}
             <Box
               position="sticky"
               top={0}
               zIndex="docked"
               display="flex"
               alignItems="center"
-              height="60px"
+              height={`calc(60px + ${TOP_CHROME_INSET})`}
+              pt={TOP_CHROME_INSET}
               px={PANE_PX}
               bg="bg.subtle"
             >
