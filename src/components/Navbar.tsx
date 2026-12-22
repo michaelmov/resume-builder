@@ -58,8 +58,13 @@ export const Navbar = ({
       flexDirection={isHorizontal ? 'row' : 'column'}
       alignItems="center"
       color="app.railFg"
-      px={isHorizontal ? 2 : 0}
-      py={isHorizontal ? 0 : 3}
+      // Clear iPadOS's window controls, which sit over the top-leading corner
+      // of an installed web app. The variables are set in `index.html` and
+      // are unset (so 0px) everywhere else.
+      ps={isHorizontal ? 'calc(8px + var(--window-controls-inline, 0px))' : 0}
+      pe={isHorizontal ? 2 : 0}
+      pt={isHorizontal ? 0 : 'calc(12px + var(--window-controls-block, 0px))'}
+      pb={isHorizontal ? 0 : 3}
       gap={1}
     >
       {children}
