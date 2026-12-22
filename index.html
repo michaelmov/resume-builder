@@ -29,10 +29,11 @@
     </script>
     <script>
       // iPadOS (26+) draws its window controls (close/minimize/tile) over the
-      // top-leading corner of a home-screen web app, and reports them through
-      // neither `env(safe-area-inset-*)` nor `env(titlebar-area-*)`. Reserve
-      // the space ourselves: `--window-controls-block` is how far below them
-      // content must start, `--window-controls-inline` how far right of them.
+      // top-leading corner of a home-screen web app, under a blurred band
+      // that spans the window's full width, and reports neither through
+      // `env(safe-area-inset-*)` or `env(titlebar-area-*)`. Reserve the space
+      // ourselves: `--top-chrome-inset` is how far down every top bar must
+      // start to sit below that band.
       // iPadOS identifies as "Macintosh", so touch points are what tell it
       // apart from a Mac (where an installed Safari web app has a real
       // title bar and needs nothing).
@@ -45,16 +46,17 @@
             /iPad|Macintosh/.test(navigator.userAgent) &&
             navigator.maxTouchPoints > 1;
           if (isStandalone && isIPad) {
-            var root = document.documentElement.style;
-            root.setProperty('--window-controls-block', '36px');
-            root.setProperty('--window-controls-inline', '76px');
+            document.documentElement.style.setProperty(
+              '--top-chrome-inset',
+              '40px'
+            );
           }
         } catch (error) {
           // Detection is best-effort; without it the layout is unchanged.
         }
       })();
     </script>
-    <script type="module" crossorigin src="/resume-builder/assets/index-D5IuZmql.js"></script>
+    <script type="module" crossorigin src="/resume-builder/assets/index-Cwjc1nxs.js"></script>
     <link rel="stylesheet" crossorigin href="/resume-builder/assets/index-cr15Ri7E.css">
   <link rel="manifest" href="/resume-builder/manifest.webmanifest">
 <meta name="theme-color" content="#4338CA">
