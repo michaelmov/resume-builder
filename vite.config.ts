@@ -62,7 +62,8 @@ export default defineConfig({
       },
     }),
   ],
-  base: '/resume-builder/',
+  // Served from the root of a custom domain, set by `public/CNAME`.
+  base: '/',
   server: {
     host: true,
     allowedHosts: true,

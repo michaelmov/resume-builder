@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "homepage": "https://michaelmov.github.io/resume-builder",
+  "homepage": "https://resumebuilder.michaelmov.dev",
   "scripts": {
     "dev": "vite --open",
     "build": "npm run typecheck && vite build --mode production",

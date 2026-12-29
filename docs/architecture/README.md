@@ -3,7 +3,11 @@
 A client-only React 18 + TypeScript SPA (Vite) that builds resumes with a live
 PDF preview. There is **no backend**: all data lives in an **RxDB** database in
 the browser (IndexedDB, via the Dexie storage), and the app is deployed as
-static files to GitHub Pages (`base: '/resume-builder/'` in `vite.config.ts`).
+static files to GitHub Pages at <https://resumebuilder.michaelmov.dev>. The
+domain comes from `public/CNAME`: every deploy replaces the `gh-pages` branch,
+so a domain set only in the repo settings would be lost. `base` in
+`vite.config.ts` is `/` to match. IndexedDB is scoped to the origin, so changing
+the domain strands every saved resume at the old one.
 The only thing still in `localStorage` is the colour-mode preference, which has
 to be readable synchronously before first paint. A service worker makes it an
 installable PWA that runs offline; see [offline.md](offline.md).

@@ -7,7 +7,7 @@ Data is stored in your browser, in IndexedDB — there is no backend. Resumes
 follow the [JSON Resume](https://jsonresume.org/) schema, so they can be
 imported and exported as standard JSON.
 
-**[Demo →](https://michaelmov.github.io/resume-builder/)**
+**[Demo →](https://resumebuilder.michaelmov.dev/)**
 
 ![The editor panel on the left and the live PDF preview on the right](docs/screenshot.png)
 
